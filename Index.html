@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vaidehi Food Hub - Kharghar</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --primary-orange: #FF6F00; /* Vibrant Orange */
+            --accent-red: #D32F2F;     /* Deep Red */
+            --bg-white: #FFFFFF;
+            --bg-light: #FFF8E1;       /* Very light cream for contrast */
+            --text-dark: #212121;
+            --text-gray: #666666;
+            --shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--bg-white);
+            line-height: 1.6;
+            padding-bottom: 80px; /* Space for floating button */
+        }
+
+        a { text-decoration: none; }
+        ul { list-style: none; }
+
+        /* --- NAVIGATION --- */
+        nav {
+            background: var(--bg-white);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-red);
+        }
+
+        .logo span { color: var(--primary-orange); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            position: relative;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background-color: #333; /* Fallback */
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.6;
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 20px;
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            color: var(--bg-white);
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #f0f0f0;
+            margin-bottom: 2rem;
+        }
+
+        .btn-main {
+            background-color: var(--primary-orange);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: transform 0.3s ease, background 0.3s;
+            display: inline-block;
+        }
+
+        .btn-main:hover {
+            background-color: var(--accent-red);
+            transform: translateY(-3px);
+        }
+
+        /* --- SECTIONS GENERAL --- */
+        section {
+            padding: 4rem 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            color: var(--accent-red);
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--primary-orange);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* --- SPECIALTIES GRID --- */
+        .specialties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .specialty-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+
+        .specialty-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .specialty-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background-color: #eee;
+        }
+
+        .specialty-info {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .specialty-info h3 {
+            color: var(--primary-orange);
+            margin-bottom: 0.5rem;
+        }
+
+        /* --- MENU SECTION --- */
+        .menu-section {
+            background-color: var(--bg-light);
+        }
+
+        .menu-category {
+            margin-bottom: 3rem;
+        }
+
+        .category-title {
+            font-size: 1.5rem;
+            color: var(--text-dark);
+            border-left: 5px solid var(--accent-red);
+            padding-left: 15px;
+            margin-bottom: 1.5rem;
+        }
+
+        .menu-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .menu-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .item-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .item-price {
+            color: var(--accent-red);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .specialty-note {
+            font-size: 0.9rem;
+            color: var(--text-gray);
+            margin-bottom: 1rem;
+            font-style: italic;
+            text-align: center;
+            background: #fff;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        /* --- LOCATION & CONTACT --- */
+        .location-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+        }
+
+        .location-info, .map-container {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .location-info h3 {
+            color: var(--primary-orange);
+            margin-bottom: 1rem;
+        }
+
+        .contact-btn {
+            display: inline-block;
+            margin-top: 1rem;
+            background-color: var(--accent-red);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: 600;
+        }
+
+        iframe {
+            width: 100%;
+            height: 300px;
+            border: 0;
+            border-radius: 10px;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: var(--text-dark);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        /* --- FLOATING WHATSAPP BUTTON --- */
+        .float-wa {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 3px #999;
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .float-wa:hover {
+            background-color: #128C7E;
+            transform: scale(1.1);
+        }
+
+        /* --- RESPONSIVE TWEAKS --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .section-title { font-size: 1.8rem; }
+            .menu-item { flex-direction: column; align-items: flex-start; gap: 5px; }
+            .item-price { align-self: flex-end; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">Vaidehi <span>Food Hub</span></div>
+        <a href="https://wa.me/919699003870?text=Hi%20Vaidehi%20Food%20Hub,%20I%20would%20like%20to%20place%20an%20order" class="btn-main" style="padding: 8px 20px; font-size: 0.9rem;">Order Now</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <!-- Placeholder Image -->
+        <img src="https://placehold.co/1920x1080/FF6F00/FFFFFF?text=Delicious+Street+Food+Banner" alt="Vaidehi Food Hub Banner" class="hero-bg">
+        
+        <div class="hero-content">
+            <h1>Vaidehi Food Hub - The Taste You Love!</h1>
+            <p>Authentic Street Food in the heart of Kharghar.</p>
+            <a href="https://wa.me/919699003870?text=Hi%20Vaidehi%20Food%20Hub,%20I%20would%20like%20to%20place%20an%20order" class="btn-main">
+                <i class="fab fa-whatsapp"></i> Order on WhatsApp
+            </a>
+        </div>
+    </header>
+
+    <!-- Specialties Section -->
+    <section id="specialties">
+        <h2 class="section-title">Our Specialties</h2>
+        <div class="specialties-grid">
+            <!-- Item 1 -->
+            <div class="specialty-card">
+                <img src="https://placehold.co/400x300/FF6F00/FFFFFF?text=Grilled+Sandwiches" alt="Grilled Sandwich" class="specialty-img">
+                <div class="specialty-info">
+                    <h3>Grilled Sandwiches</h3>
+                    <p>Crispy, cheesy, and loaded with flavor.</p>
+                </div>
+            </div>
+            <!-- Item 2 -->
+            <div class="specialty-card">
+                <img src="https://placehold.co/400x300/D32F2F/FFFFFF?text=Fresh+Appe" alt="Appe" class="specialty-img">
+                <div class="specialty-info">
+                    <h3>Fresh & Tasty Appe</h3>
+                    <p>Soft & Crispy, made fresh daily.</p>
+                </div>
+            </div>
+            <!-- Item 3 -->
+            <div class="specialty-card">
+                <img src="https://placehold.co/400x300/FF6F00/FFFFFF?text=Chole+Kulche" alt="Chole Kulche" class="specialty-img">
+                <div class="specialty-info">
+                    <h3>Chole Kulche</h3>
+                    <p>Spicy Chole with soft Kulche.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Full Menu Section -->
+    <section id="menu" class="menu-section">
+        <h2 class="section-title">Full Menu</h2>
+
+        <!-- Grilled Sandwich Menu -->
+        <div class="menu-category">
+            <h3 class="category-title">🥪 Grilled Sandwich Menu</h3>
+            <div class="menu-list">
+                <div class="menu-item">
+                    <span class="item-name">Regular Grilled Sandwich</span>
+                    <span class="item-price">₹ 50</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Cheezy Grilled Sandwich</span>
+                    <span class="item-price">₹ 70</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Paneer Grilled Sandwich</span>
+                    <span class="item-price">₹ 90</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Vaidehi Food Hub Special</span>
+                    <span class="item-price">₹ 120</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Appe Menu -->
+        <div class="menu-category">
+            <h3 class="category-title">🥟 Fresh & Tasty Appe</h3>
+            <div class="specialty-note">
+                <i class="fas fa-check-circle" style="color: green;"></i> Soft & Crispy, Fresh Batter Made Daily, Hygienic & Quality Ingredients
+            </div>
+            <div class="menu-list">
+                <div class="menu-item">
+                    <span class="item-name">Plain Appe</span>
+                    <span class="item-price">₹ 40</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Butter Appe</span>
+                    <span class="item-price">₹ 50</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Vegetable Appe</span>
+                    <span class="item-price">₹ 60</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Cheese Appe</span>
+                    <span class="item-price">₹ 70</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Paneer Appe</span>
+                    <span class="item-price">₹ 80</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Butter Cheese Appe</span>
+                    <span class="item-price">₹ 85</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location & Contact -->
+    <section id="location">
+        <h2 class="section-title">Visit Us</h2>
+        <div class="location-container">
+            <div class="location-info">
+                <h3>Vaidehi Food Hub</h3>
+                <p><i class="fas fa-map-marker-alt" style="color:var(--accent-red)"></i> Sector 34-B, Sector 34,<br>Kharghar, Navi Mumbai,<br>Maharashtra 410210</p>
+                <br>
+                <p><i class="fas fa-phone" style="color:var(--accent-red)"></i> +91 9699003870</p>
+                <br>
+                <a href="https://maps.app.goo.gl/bdkCKHVoGVjacN8fA" target="_blank" class="contact-btn">
+                    <i class="fas fa-directions"></i> Get Directions
+                </a>
+            </div>
+            <div class
